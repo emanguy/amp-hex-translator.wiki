@@ -86,8 +86,12 @@ Polymer({
     this.notReadonly = 15;
 
     // Set a read only property
-    this.set('mybinding', 25);
+    this._setMybinding(30);
   }
 });
 </dom-module>
 ```
+
+You can see more about how to define custom elements here: <https://www.polymer-project.org/1.0/docs/devguide/feature-overview>
+
+You can browse the element catalog here: <https://elements.polymer-project.org>
