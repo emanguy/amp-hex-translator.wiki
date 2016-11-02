@@ -22,8 +22,8 @@ Here's a list of all the different sample code that you can use to build up elem
   </test-fixture>
 
   <script>
-suite('my-element's test suite title', function() {
-  test('the name of my first test', function() {
+suite("my-element's test suite title", function() {
+  test("the name of my first test", function() {
     // Get access to the element inside the test fixture
     var myElement = fixture('NAME-OF-YOUR-ELEMENT-IDENTIFIER');
     
