@@ -5,10 +5,11 @@ Here's a list of all the different sample code that you can use to build up elem
 ##Unit test
 ```HTML
 <!doctype html>
+<html>
 <head>
   <meta charset="utf-8">
-  <script src="/RELATIVE/PATH/TO/BOWER_COMPONENTS/web-component-tester/browser.js></script>
-  <link rel="import" href="/RELATIVE/PATH/TO/BOWER_COMPONENTS/webcomponentsjs/webcomponents-lite.js>
+  <script src="/RELATIVE/PATH/TO/BOWER_COMPONENTS/web-component-tester/browser.js"></script>
+  <link rel="import" href="/RELATIVE/PATH/TO/BOWER_COMPONENTS/webcomponentsjs/webcomponents-lite.js">
  
   <!-- Import your element here! -->
   <link rel="import" href="/RELATIVE/PATH/TO/YOUR/ELEMENT/your-element.html">
@@ -38,6 +39,7 @@ suite("my-element's test suite title", function() {
 });
   </script>
 </body>
+</html>
 ```
 
 Once you add a unit test to either your element or JavaScript code, just be sure to add it to the testSuites array in test/index.html at the root of the project.
