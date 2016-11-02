@@ -1,0 +1,89 @@
+#Skeleton Code
+
+Here's a list of all the different sample code that you can use to build up elements and model construction stuff.
+
+##Unit test
+```HTML
+<!doctype html>
+<head>
+  <meta charset="utf-8">
+  <script src="/RELATIVE/PATH/TO/BOWER_COMPONENTS/web-component-tester/browser.js></script>
+  <link rel="import" href="/RELATIVE/PATH/TO/BOWER_COMPONENTS/webcomponentsjs/webcomponents-lite.js>
+ 
+  <!-- Import your element here! -->
+  <link rel="import" href="/RELATIVE/PATH/TO/YOUR/ELEMENT/your-element.html">
+</head>
+
+<body>
+  <test-fixture id="NAME-OF-YOUR-ELEMENT-IDENTIFIER">
+    <template>
+      <your-element></your-element>
+    </template>
+  </test-fixture>
+
+  <script>
+suite('my-element's test suite title', function() {
+  test('the name of my first test', function() {
+    // Get access to the element inside the test fixture
+    var myElement = fixture('NAME-OF-YOUR-ELEMENT-IDENTIFIER');
+    
+    // Do things with the element
+    myElement.doAThing();
+
+    // Mostly just try use ChaiJS assertions, link to the documentation below
+    expect("this string").to.be.a.("string").and.equal("this string");
+    });
+
+  // More tests here...
+});
+  </script>
+</body>
+```
+
+Once you add a unit test to either your element or JavaScript code, just be sure to add it to the testSuites array in test/index.html at the root of the project.
+
+If you want to do a JavaScript unit test, define it as a .js file, then basically just write everything enclosed in the script tag in the above example.
+
+##Polymer element definition
+
+```html
+<!-- HTML Imports (YOU ALWAYS NEED TO INCLUDE POLYMER.HTML) -->
+<link rel="import" href="/RELATIVE/PATH/TO/BOWER_COMPONENTS/polymer/polymer.html">
+
+<!-- Import more elements here if need be -->
+
+<dom-module id="my-element">
+  <template>
+    <style>
+      /* CSS styles go here... */
+    </style>
+
+    <p>Here is my HTML with a data binding. The binding is {{mybinding}}</p>
+  </template>
+
+  <script>
+Polymer({
+  is: "my-element",
+
+  properties: {
+    mybinding: {
+      type: Number,
+      readOnly: true, // This is an optional attribute and should only be used if you don't want anyone modifying this attribute from outside the element.
+      value: 7 // This is the default value. It is also optional.
+    },
+    notReadonly: {
+      type: Number,
+      value: 10
+    }
+  }
+
+  functionForElement: function() {
+    // Set a normal property
+    this.notReadonly = 15;
+
+    // Set a read only property
+    this.set('mybinding', 25);
+  }
+});
+</dom-module>
+```
