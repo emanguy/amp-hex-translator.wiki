@@ -42,6 +42,8 @@ suite("my-element's test suite title", function() {
 </html>
 ```
 
+ChaiJS Assertion Library documentation: <http://www.chaijs.com>
+
 Once you add a unit test to either your element or JavaScript code, just be sure to add it to the testSuites array in test/index.html at the root of the project.
 
 If you want to do a JavaScript unit test, define it as a .js file, then basically just write everything enclosed in the script tag in the above example.
