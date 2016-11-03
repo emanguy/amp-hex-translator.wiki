@@ -1,0 +1,24 @@
+This is the way files should be structured for this project.
+
+* [project root]
+  * index.html (main page)
+  * doc/ (Visiting this will show documentation for custom elements) **GH-PAGES BRANCH ONLY**
+     * index.html **GH-PAGES BRANCH ONLY**
+     * all-elements.html (HTML import statements telling the doc tool which ones to document)) **GH-PAGES BRANCH ONLY**
+  * test/ (Contains unit testing code)
+    * index.html (Starts all unit tests. Add your element's tests here.)
+    * sauce-test.html (Simple unit test that verifies the unit testing system is working properly.)
+  * src/ (source code directory)
+    * elements/ (contains custom elements)
+      * element1/ (All code for element1 definition)
+        * test/ (Contains unit tests for your element)
+        * demo/ (Contains demos and sample code for your element) **OPTIONAL**
+        * element1.html (The definition for your element)
+      * element2/
+        * ...
+      * element3/
+        * ...
+    * js/ (contains the javascript functions called [asynchronously](https://www.polymer-project.org/1.0/docs/devguide/instance-methods#async-and-debounce) by the custom elements)
+      * validation/ (contains javascript functions under the AMPParse.Validation library)
+      * model/ (contains javascript functions under the AMPParse.Model library)
+  
