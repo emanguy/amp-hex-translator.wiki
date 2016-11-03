@@ -4,6 +4,7 @@ To code this project, you'll need the following:
  * npm (to install bower)
  * bower (to install polymer elements)
  * git (to do stuff with the code repository)
+ * polymer command line interface [optional] (lets you stand up the server, run unit tests, build minified versions of code [which we won't do])
 
 ## Install all the things!
 
@@ -22,6 +23,12 @@ Go to [the Node.js download page](https://nodejs.org/en/download/) and install N
 ###Bower
 
 Bower is a package manager for the front-end, rather than the back-end like Node.js is. After you've installed NPM with Node.js, run the following command in a terminal: `npm install -g bower`
+
+###Polymer CLI [OPTIONAL]
+
+You can install the Polymer CLI through NPM just like bower. `npm install -g polymer-cli`. 
+
+**Please Note:** if you install the Polymer CLI and want to test your code, be sure to set the "disabled" property in wct.conf.json to true for local unit testing. When you want to push again, make sure the property is false.
 
 ##Getting the repository set up
 
