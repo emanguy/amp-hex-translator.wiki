@@ -4,7 +4,6 @@ Here's a list of all the different sample code that you can use to build up elem
 
 ##Unit test
 ```HTML
-<!doctype html>
 <html>
 <head>
   <meta charset="utf-8">
@@ -95,3 +94,23 @@ Polymer({
 You can see more about how to define custom elements here: <https://www.polymer-project.org/1.0/docs/devguide/feature-overview>
 
 You can browse the element catalog here: <https://elements.polymer-project.org>
+
+##JavaScript function to be called asynchronously
+
+```html
+<html>
+  <!-- Add HTML imports for other HTML files which contain JS here -->
+  <body>
+    <script>
+
+// Make sure the namespace is initialized
+var AMPParse = AMPParse || {};
+
+// Attach your JavaScript function to the global namespace. Other HTML files can just call AMPParse.myFunction()
+AMPParse.myFunction = function() {
+  // Code here...
+}
+    </script>
+  </body>
+</html>
+```
