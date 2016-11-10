@@ -97,12 +97,7 @@ You can browse the element catalog here: <https://elements.polymer-project.org>
 
 ##JavaScript function to be called asynchronously
 
-```html
-<html>
-  <!-- Add HTML imports for other HTML files which contain JS here -->
-  <body>
-    <script>
-
+```javascript
 // Make sure the namespace is initialized
 var AMPParse = AMPParse || {};
 
@@ -110,7 +105,17 @@ var AMPParse = AMPParse || {};
 AMPParse.myFunction = function() {
   // Code here...
 }
-    </script>
-  </body>
-</html>
+```
+
+You'll manage dependencies by importing javascript files in dependency order in your HTML:
+
+```html
+...
+<head>
+  <title>Some webpage</title>
+
+  <script src="some-amp-js-file.js"></script>
+  <script src="depends-on-some-amp-js-file.js"></script>
+</head>
+...
 ```
