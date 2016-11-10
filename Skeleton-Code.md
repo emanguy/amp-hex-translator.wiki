@@ -97,6 +97,8 @@ You can browse the element catalog here: <https://elements.polymer-project.org>
 
 ##JavaScript function to be called asynchronously
 
+The JavaScript functions we define will be in their own .js files.
+
 ```javascript
 // Make sure the namespace is initialized
 var AMPParse = AMPParse || {};
