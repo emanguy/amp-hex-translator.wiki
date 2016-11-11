@@ -187,7 +187,7 @@ The table container's value is a 2-dimensional array containing the content of e
 }
 ```
 
-##MID (Managed Identifier) [[UNDER CONSTRUCTION]]
+##MID (Managed Identifier) \[\[UNDER CONSTRUCTION\]\]
 
 The MID type contains data about its header and the contained object within its OID. Because the OID is just another Blob enclosing a type, just consume its SDNV again and use the type consumer necessary for this object.
 
