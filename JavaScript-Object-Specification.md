@@ -112,7 +112,7 @@ myDate.setUTCDate(9);
 
 if (myDate.getTime() >= ampEpoch.getTime())
 {
-  console.log("9/9/2010 is after 9/9/2009");
+  console.log("9/9/2013 is after 9/9/2012");
 }
 ```
 
@@ -186,3 +186,24 @@ The table container's value is a 2-dimensional array containing the content of e
   ]
 }
 ```
+
+##MID (Managed Identifier) [[UNDER CONSTRUCTION]]
+
+The MID type contains data about its header and the contained object within its OID. Because the OID is just another Blob enclosing a type, just consume its SDNV again and use the type consumer necessary for this object.
+
+```javascript
+{
+  "type": "Managed Identifier",
+  "header": {
+    "isCompressed": true, // The OID type has 2 bits - 1 for whether or not it's compressed and 1 for if it's parametrized
+    "isParametrized": true,
+    "hasTag": true,
+    "hasIssuer": true,
+    "enclosedTypeId": 3  // 3 means it's a control
+  },
+
+  value: ...
+```
+
+  
+
