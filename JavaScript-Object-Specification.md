@@ -130,7 +130,7 @@ Contents of a timestamp:
 
 Object identifiers are encoded according to the ASN.1 Basic Encoding Rules, which state that a full object identifier shall be encoded by combining the first two digits of the OID tree by the equation **first octet = 40 \* first number + second number**, where all the following octets are the succeeding numbers in the tree are encoded as SDNVs.
 
-The object identifier contains the octets as a string, and a nickname if this is a compressed OID. The **extra info** property lists the canonical name of the object identifier given by an entry in the ADM JSON file. _The ADM data JSON file is not fully defined yet._
+The object identifier contains the octets as a string, and a nickname if this is a compressed OID. The **extra info** property lists the canonical name of the object identifier given by an entry in the ADM JSON file. Keep in mind that if the enclosing Managed Identifier has an issuer or tag that it may not be part of the ADM. The builder should account for this. _The ADM data JSON file is not fully defined yet._
 
 **Full OID**
 ```javascript
@@ -236,7 +236,7 @@ These data types are like the basic data types but are higher order and more par
 
 ##MID (Managed Identifier)
 
-The MID type contains data about its header and the contained object within its OID.
+The MID type contains data about its header and the contained object within its OID. Externally defined data and Controls are represented by an MID.
 
 ```javascript
 {
@@ -249,14 +249,16 @@ The MID type contains data about its header and the contained object within its 
     "enclosedStructId": "Control"  
     // The above will be an item from the AMP Structure list
   },
-
+  "issuer": {"type": "Sdnv", ...},
   "value": { "type": "Object Identifier", ... },
-  "parameters": { "type": "Data Collection", ...} // The typed data collection containing the parameters
+  "parameters": { "type": "Data Collection", ...}, // The typed data collection containing the parameters
+  "tag": {"type": "Sdnv", ...}
+}
 ```
 
 ##Expression
 
-An expression consists of a return type and an MID collection with the literals and operations necessary to compute the expression.
+An expression consists of a return type and an MID collection with the literals and operations necessary to compute the expression. Predicates are represented by expressions and just return a boolean value.
 
 ```javascript
 {
@@ -275,6 +277,60 @@ A variable has an ID, a type, and an expression which represents how it's initia
   "type": "Variable",       // The type, as per the standard
   "variableType": "Real32", // The actual type of this variable
   "value": { "type": "Expression", ... }
+}
+```
+
+##Report Entry
+
+A report entry is just an MID followed by a typed data collection.
+
+```javascript
+{
+  "type": "Report Entry",
+  "identifier": { "type": "Managed Identifier", ... },
+  "value": { "type": "Data Collection", "isTyped": true, ... }
+}
+```
+
+##State-Based Rule
+
+A state based rule has an identifier, a start time (timestamp), a condition (expression), a number of times to execute (a unsigned integer), and an action constructed by an MID collection. The action is the "value" in this case, as the rest is just metadata about the action.
+
+```javascript
+{
+  "type": "State Based Rule",
+  "identifier": { "type": "Managed Identifier", ...},
+  "startTime": { "type": "Timestamp", ... },
+  "condition": { "type": "Expression", ... },
+  "count": { "type": "Basic Number", "precision": "Integer", "isSigned": false, ... },
+  "value": { "type": "Managed Identifier Colleciton", ...}
+}
+```
+
+##Time-Based Rule
+
+A time based rule has an identifier, start time, period (number of seconds between executions), count (number of times to execute), and an action to take. Like the [[State-Based Rule|JavaScript-Object-Specification#state-based-rule]], what's really important is the action itself while all other information is metadata about the action. Thus the action is still the value.
+
+```javascript
+{
+  "type": "Time Based Rule",
+  "identifier": { "type": "Managed Identifier", ... },
+  "startTime": { "type": "Timestamp", ... },
+  "period": { "type": "Basic Number", "precision": "Integer", "isSigned": false, ... },
+  "count": { "type": "Basic Number", "precision": "Integer", "isSigned": false, ... },
+  "value": { "type": "Managed Identifier Collection", ... }
+}
+```
+
+##Macro
+
+A macro is just an MID followed by an MID Collection. The MID identifies the Macro and the MID collection contains all the controls to execute when the macro is called.
+
+```javascript
+{
+  "type": "Macro",
+  "identifier": { "type": "Managed Identifier", ... },
+  "value": { "type": "Managed Identifier Collection", ... }
 }
 ```
 
