@@ -214,25 +214,6 @@ The table container's value is a 2-dimensional array containing the content of e
 }
 ```
 
-##MID (Managed Identifier)
-
-The MID type contains data about its header and the contained object within its OID.
-
-```javascript
-{
-  "type": "Managed Identifier",
-  "header": {
-    "isCompressed": true, // The OID type has 2 bits - 1 for whether or not it's compressed and 1 for if it's parametrized
-    "isParametrized": true,
-    "hasTag": true,
-    "hasIssuer": true,
-    "enclosedStructId": "Control"  
-    // The above will be an item from the AMP Structure list
-  },
-
-  "value": { "type": "Object Identifier", ... },
-  "parameters": { "type": "Data Collection", ...} // The typed data collection containing the parameters
-```
 
 ##Managed Identifier Collection
 
@@ -252,6 +233,26 @@ As per the title, this object contains multiple Managed Identifiers. Managed ide
 #Higher Level Data Types
 
 These data types are like the basic data types but are higher order and more part of AMP structure.
+
+##MID (Managed Identifier)
+
+The MID type contains data about its header and the contained object within its OID.
+
+```javascript
+{
+  "type": "Managed Identifier",
+  "header": {
+    "isCompressed": true, // The OID type has 2 bits - 1 for whether or not it's compressed and 1 for if it's parametrized
+    "isParametrized": true,
+    "hasTag": true,
+    "hasIssuer": true,
+    "enclosedStructId": "Control"  
+    // The above will be an item from the AMP Structure list
+  },
+
+  "value": { "type": "Object Identifier", ... },
+  "parameters": { "type": "Data Collection", ...} // The typed data collection containing the parameters
+```
 
 ##Expression
 
