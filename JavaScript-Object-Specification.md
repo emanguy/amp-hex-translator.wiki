@@ -126,6 +126,33 @@ Contents of a timestamp:
 }
 ```
 
+##Object Identifier
+
+Object identifiers are encoded according to the ASN.1 Basic Encoding Rules, which state that a full object identifier shall be encoded by combining the first two digits of the OID tree by the equation **first octet = 40 \* first number + second number**, where all the following octets are the succeeding numbers in the tree are encoded as SDNVs.
+
+The object identifier contains the octets as a string, and a nickname if this is a compressed OID. The **extra info** property lists the canonical name of the object identifier given by an entry in the ADM JSON file. _The ADM data JSON file is not fully defined yet._
+
+**Full OID**
+```javascript
+{
+  "type": "Object Identifier",
+  "value": "1.3.6.1.2.3.3.1.0", // Num reports according to the agent ADM
+  "extraInfo": "numReports"     // This is a string containing additional information about the OID. Typically this is just the name of the item defined in the ADM.
+}
+```
+
+When a compressed OID is given, it retrieves data from a JSON file containing ADM data and determines the default ADM root for nicknames so it can fill the **extra info** property properly. 
+
+**Compressed OID**
+```javascript
+{
+  "type": "Object Identifier",
+  "value": "0",
+  "nickname": "[1]",            // Also num reports
+  "extraInfo": "numReports"
+}
+```
+
 #Container Types
 
 Container types also include the **type** and **value** properties. The value properties of these types contain arrays of contained data rather than a single value.
@@ -187,9 +214,9 @@ The table container's value is a 2-dimensional array containing the content of e
 }
 ```
 
-##MID (Managed Identifier) \[\[UNDER CONSTRUCTION\]\]
+##MID (Managed Identifier)
 
-The MID type contains data about its header and the contained object within its OID. Because the OID is just another Blob enclosing a type, just consume its SDNV again and use the type consumer necessary for this object.
+The MID type contains data about its header and the contained object within its OID.
 
 ```javascript
 {
@@ -199,11 +226,55 @@ The MID type contains data about its header and the contained object within its 
     "isParametrized": true,
     "hasTag": true,
     "hasIssuer": true,
-    "enclosedTypeId": 3  // 3 means it's a control
+    "enclosedStructId": "Control"  
+    // The above will be an item from the AMP Structure list
   },
 
-  value: ...
+  "value": { "type": "Object Identifier", ... },
+  "parameters": { "type": "Data Collection", ...} // The typed data collection containing the parameters
+```
+
+##Managed Identifier Collection
+
+As per the title, this object contains multiple Managed Identifiers. Managed identifier collections are also used as Report Templates.
+
+```javascript
+{
+  "type": "Managed Identifier Collection",
+  "value": [
+    { "type": "Managed Identifier", ... },
+    { "type": "Managed Identifier", ... },
+    ...
+  ]
+}
+```
+
+#Higher Level Data Types
+
+These data types are like the basic data types but are higher order and more part of AMP structure.
+
+##Expression
+
+An expression consists of a return type and an MID collection with the literals and operations necessary to compute the expression.
+
+```javascript
+{
+  "type": "Expression",
+  "returnType": "Vast", // We'll have some table somewhere that lists the data types associated with their enumerations
+  "value": { "type": "Managed Identifier Collection", ... }
+}
+```
+
+##Variable
+
+A variable has an ID, a type, and an expression which represents how it's initialized.
+
+```javascript
+{
+  "type": "Variable",       // The type, as per the standard
+  "variableType": "Real32", // The actual type of this variable
+  "value": { "type": "Expression", ... }
+}
 ```
 
   
-
