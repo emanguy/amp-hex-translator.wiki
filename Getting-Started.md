@@ -38,6 +38,6 @@ When the repository finishes cloning, install the necessary dependencies for the
 
 ##Branching model
 
-When you want to do work on the project, start a branch off of master (`git checkout -b BRANCH_NAME` on the master branch to create and switch to a new branch) and name it something to the effect of "YOUR_NAME_OR_USERNAME-feature-name". Make your changes, then `git push` your branch up to the repository when you think you're done. You'll be notified on Slack when the unit tests finish running.
+When you want to do work on the project, start a branch off of master (`git checkout -b BRANCH_NAME` on the master branch to create and switch to a new branch) and name it something to the effect of "YOUR_NAME_OR_USERNAME-feature-name". Make your changes, and use `git add` followed by `git commit`.  Then `git push` your branch up to the repository when you think you're done. You'll be notified on Slack when the unit tests finish running.
 
 Create a pull request once the unit test(s) finish and **put your pull requests in a relevant project!!** Someone else will find your pull request in the project and review your code. If they approve your pull request after reviewing the code either they or you can merge the code into the master branch.
