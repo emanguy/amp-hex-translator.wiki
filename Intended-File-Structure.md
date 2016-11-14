@@ -21,4 +21,5 @@ This is the way files should be structured for this project.
     * js/ (contains the javascript functions called [asynchronously](https://www.polymer-project.org/1.0/docs/devguide/instance-methods#async-and-debounce) by the custom elements) ~~**NOTE: define javascript stuff in an HTML document and then import those HTML documents with HTML imports to avoid re-downloading the same JS file multiple times. It also lets you document your JS with the normal documentation tool!**~~ **EDIT: looks like Firefox doesn't like moving global javascript objects through HTML imports. Just use a script tag.**
       * validation/ (contains javascript functions called by the AMPParse.validateInput())
       * model/ (contains javascript functions called by AMPParse.buildModel())
+      * lib/ (contains javascript libraries)
   
