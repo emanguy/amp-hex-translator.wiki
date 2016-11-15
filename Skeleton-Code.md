@@ -7,8 +7,9 @@ Here's a list of all the different sample code that you can use to build up elem
 <html>
 <head>
   <meta charset="utf-8">
+
+  <script src="/RELATIVE/PATH/TO/BOWER_COMPONENTS/webcomponentsjs/webcomponents-lite.js"></script>
   <script src="/RELATIVE/PATH/TO/BOWER_COMPONENTS/web-component-tester/browser.js"></script>
-  <link rel="import" href="/RELATIVE/PATH/TO/BOWER_COMPONENTS/webcomponentsjs/webcomponents-lite.js">
  
   <!-- Import your element here! -->
   <link rel="import" href="/RELATIVE/PATH/TO/YOUR/ELEMENT/your-element.html">
