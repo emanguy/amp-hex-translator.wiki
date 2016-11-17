@@ -17,6 +17,38 @@ Functions we define should "consume" a portion of the hex string we retrieve and
 
 From the returned object, you can use `returnedObject.returnValue.value` to determine the number of members of the data collection, then begin running `AMPParse.buildBlob()` repeatedly on `returnedObject.trailingHex` to consume all the blobs contained in the Data Collection.
 
+Additionally, we're going to rely on the validator far less than we are on the model constructor in order to determine where errors occur. As a rule of thumb, **if you're calling another AMPParse builder, try to catch any errors that come from it and add on to their "nibblesConsumed" property**.
+
+The error nibblesConsumed property
+ * Will be present on every type of Error if you add a script tag referencing AMPSetup.js, located in the root of the src/js/ folder
+ * Represents the number of "good" bits that were consumed. If an error is thrown because the end of the hex is reached, it should be assumed that all the nibbles consumed within the builder are bad and nibblesConsumed should be zero.
+
+Here is a sample showing how to attach the nibblesConsumed property to an error:
+
+```javascript
+var remainingHex; // Some scrap of the hexadecimal left in the input
+var nibblesConsumed; // Assume this has been calculated so far
+var sdnv;
+
+for ( ... )
+{
+  try
+  {
+    // Assume we're building multiple SDNVs
+    sdnv = AMPParse.buildSdnv(remainingHex);
+    remainingHex = sdnv.trailingHex;
+    nibblesConsumed += sdnv.nibblesConsumed;
+
+    someSdnvContainer.push(sdnv);
+  }
+  catch (err)
+  {
+    err.nibblesConsumed += nibblesConsumed; // This will always work as long as you import AMPSetup.js
+    throw err;
+  }
+}
+```
+
 #Basic Data Types
 
 Generally, the basic data types have the same basic members:
