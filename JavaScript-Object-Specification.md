@@ -5,28 +5,27 @@ The javascript functions we define will all be housed under the **AMPParse** nam
 
 Please see the [[skeleton code|Skeleton-Code#javascript-function-to-be-called-asynchronously]] for a template for building a function.
 
-Functions we define should "consume" a portion of the hex string we retrieve and return an object with the "real" return value (returnValue) as well as the trailing hexadecimal (trailingHex). For example, in the case of a function like `AMPParse.buildDataCollection()` we could simply run `AMPParse.buildSdnv()` to consume the SDNV off the front of the hex, returning the object
+Functions we define should "consume" a portion of the hex string we retrieve and return an object with the "real" return value (returnValue) and the nibbles consumed during the construction of this object. For example, in the case of a function like `AMPParse.buildDataCollection()` we could simply run `AMPParse.buildSdnv()` to consume the SDNV off the front of the hex, returning the object
 
 ```javascript
 {
   "returnValue": { "type": "Sdnv", "value": 3, "hexValue": "0x03" },
-  "trailingHex": "AFCA1291D281...",  // This is just some BS hex I made up, it shouldn't represent anything
   "nibblesConsumed": 2               // This is useful for validation purposes and building things like BLOBs
 }
 ```
 
-From the returned object, you can use `returnedObject.returnValue.value` to determine the number of members of the data collection, then begin running `AMPParse.buildBlob()` repeatedly on `returnedObject.trailingHex` to consume all the blobs contained in the Data Collection.
+From the returned object, you can use `returnedObject.returnValue.value` to determine the number of members of the data collection, then begin running `AMPParse.buildBlob()` repeatedly using [[AMPHexConsumer]] to consume all the blobs contained in the Data Collection.
 
 Additionally, we're going to rely on the validator far less than we are on the model constructor in order to determine where errors occur. As a rule of thumb, **if you're calling another AMPParse builder, try to catch any errors that come from it and add on to their "nibblesConsumed" property**.
 
 The error nibblesConsumed property
- * Will be present on every type of Error if you add a script tag referencing AMPSetup.js, located in the root of the src/js/ folder
+ * Will be present on every type of Error if you add a script tag referencing AMPSetup.js, located in the src/js/AMPSetup folder
  * Represents the number of "good" bits that were consumed. If an error is thrown because the end of the hex is reached, it should be assumed that all the nibbles consumed within the builder are bad and nibblesConsumed should be zero.
 
 Here is a sample showing how to attach the nibblesConsumed property to an error:
 
 ```javascript
-var remainingHex; // Some scrap of the hexadecimal left in the input
+var remainingHex; // The AMPHexConsumer received in a parameter
 var nibblesConsumed; // Assume this has been calculated so far
 var sdnv;
 
@@ -36,7 +35,6 @@ for ( ... )
   {
     // Assume we're building multiple SDNVs
     sdnv = AMPParse.buildSdnv(remainingHex);
-    remainingHex = sdnv.trailingHex;
     nibblesConsumed += sdnv.nibblesConsumed;
 
     someSdnvContainer.push(sdnv);
