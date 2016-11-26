@@ -366,4 +366,59 @@ A macro is just an MID followed by an MID Collection. The MID identifies the Mac
 }
 ```
 
-  
+#AMP Message Components
+
+These are the top-level structures from which all other data types are built.
+
+##AMP Message
+
+Depending on the opcode, the AMP message could have various kinds of contents. Here is the basic structure:
+
+```javascript
+{
+  "type": "AMP Message",
+  "header": {
+    "hasTrailer": true // This is the "ACL used" field
+    "negativeAcknowledgement": true,
+    "acknowledgement": true,
+    "opcodeValue": 0,
+    "opcodeName": "Register Agent"
+  },
+  "value": 
+    // For register agent
+    {
+      "agentId": { "type": "Blob", ... }
+    }
+
+    // For Data Report
+    {
+      "time": { "type": "Timestamp", ... },
+      "receiverName": { "type": "Blob" },
+      "entries": [ 
+        { "type": "Report Entry", ... },
+        { "type": "Report Entry", ... }
+      ]
+    }
+
+    // For Perform Control
+    {
+      "startTime": { "type": "Timestamp", ... },
+      "controls": { "type": "MID Collection", ...}
+    }
+}
+```
+
+##Message group
+
+The message group is just a collection of messages
+
+```javascript
+{
+  "type": "Message Group",
+  "timestamp": { "type": "Timestamp", ... },
+  "value": [
+    { "type": "Message", ... },
+    { "type": "Message", ... }
+  ]
+}
+```
