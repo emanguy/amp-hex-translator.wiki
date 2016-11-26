@@ -307,6 +307,7 @@ A variable has an ID, a type, and an expression which represents how it's initia
 ```javascript
 {
   "type": "Variable",       // The type, as per the standard
+  "id": { type: "Managed Identifier", ... } // Unique identifier for this variable
   "variableType": "Real32", // The actual type of this variable
   "value": { "type": "Expression", ... }
 }
