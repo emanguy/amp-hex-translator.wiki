@@ -130,6 +130,6 @@ If we have time we should develop custom elements for displaying every type defi
  5. Elements which can contain any element should use the wrapper element described below
  6. Elements should really only have one property - "model".
 
-#Wrapper element (\<amp-datatype-standin\>)
+##Wrapper element (\<amp-datatype-standin\>)
 
 The wrapper element is to be included in types which enclose all other types such as the data collection and table. It should include the "model" property, then based on the type property of the model it should stamp a single custom element into its local DOM which can represent the model provided.
