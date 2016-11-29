@@ -126,7 +126,7 @@ If we have time we should develop custom elements for displaying every type defi
  1. To show nesting, give the custom element a black border with a width of 1px and give it a 16px margin on the left.
  2. Display properties of the element as an unordered list (bullet points)
  3. The table element should actually be displayed as an HTML table inside the black border.
- 4. Subelements (i.e. those surrounded by the 1px black border) should never appear in the unordered list. The ordered list should appear first and then be followed by the subelements. **Elements which contain subelements can easily create many subelements using polymer's [dom-repeat](https://www.polymer-project.org/1.0/docs/devguide/templates#dom-repeat) helper element.
+ 4. Subelements (i.e. those surrounded by the 1px black border) should never appear in the unordered list. The ordered list should appear first and then be followed by the subelements. **Elements which contain subelements can easily create many subelements using polymer's [dom-repeat](https://www.polymer-project.org/1.0/docs/devguide/templates#dom-repeat) helper element.**
  5. Elements which can contain any element should use the wrapper element described below
  6. Elements should really only have one property - "model".
 
