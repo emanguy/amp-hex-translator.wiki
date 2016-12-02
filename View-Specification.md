@@ -21,8 +21,8 @@ This file only contains global CSS rules and the \<amp-translation-page\> elemen
    * --primary-color - The main color of the title bar and important elements of the webpage
    * --light-primary-color - The main color of the page, just lighter for accents and pops of color.
    * --dark-primary-color - Darker tone of the primary color, used for contrast with the primary color (see the input in [my sample site](http://emanguy.github.io/PolymerElements)
-   * --secondary-color - The color used for accenting interactable elements of the page. This is automatically used by things such as \<paper-button\> and \<paper-fab\>.
-   * --light-secondary-color and --dark-secondary-color - same purpose as light and dark primary colors but with the secondary color.
+   * --accent-color - The color used for accenting interactable elements of the page. This is automatically used by things such as \<paper-button\> and \<paper-fab\>.
+   * --light-accent-color and --dark-accent-color - same purpose as light and dark primary colors but with the secondary color.
 
 #App element (\<amp-translation-app\>)
 
