@@ -23,6 +23,7 @@ This file only contains global CSS rules and the \<amp-translation-page\> elemen
    * --dark-primary-color - Darker tone of the primary color, used for contrast with the primary color (see the input in [my sample site](http://emanguy.github.io/PolymerElements)
    * --accent-color - The color used for accenting interactable elements of the page. This is automatically used by things such as \<paper-button\> and \<paper-fab\>.
    * --light-accent-color and --dark-accent-color - same purpose as light and dark primary colors but with the secondary color.
+   * --primary-text-color and --secondary-text-color - The primary text color is the default text color which should appear on bright backgrounds (which occurs most often). The secondary text color is for use on other colors such as a dark color in the title bar.
 
 #App element (\<amp-translation-app\>)
 
@@ -44,20 +45,18 @@ These listeners also help:
 
 >An input element which has a text input field and a "go" button which initiates the conversion of the hexadecimal input to the model. Fires an "amp-go-pressed" event when the user clicks "go"
 
-The input element is a white box that floats centered under the title bar. To the right of the input is the "go" button which causes the element to fire its "amp-go-pressed" event. The element is built using \<paper-material\> and the [iron-flex-layout mixins](https://elements.polymer-project.org/guides/flex-layout#using-layout-mixins). You can use the mixins to define the element as being a horizontal layout so the elements are all in a line.
+The input element is a white box that floats centered under the title bar. To the right of the input is the "go" button which causes the element to fire its "amp-go-pressed" event. The element is built using \<paper-material\> and the [iron-flex-layout mixins](https://elements.polymer-project.org/guides/flex-layout#using-layout-mixins). You can use the mixins to define the element as being a horizontal layout so the elements are all in a line. The element uses \<iron-input\> for input and validation. The `validate()` function of \<iron-input\> should be called using [debounce](https://www.polymer-project.org/1.0/docs/devguide/instance-methods#async-and-debounce) so as to not bog down the input element with validation calls.
 
 These properties affect the element:
  * raw-input (string) - A property which contains the raw input gathered from the input box.
- * invalid (boolean) - A property which can be set by an external validator to say that (at face value) the input is or is not valid. The changing of this property will change the invalid property of [\<paper-input\>](https://elements.polymer-project.org/elements/paper-input#property-invalid)
+ * invalid (boolean) - This property appears when the associated validator implementing IronValidatorBehavior states that the input in the box is invalid. This is mirrored from the enclosed \<iron-input\>.
+ * validator (string) - Specifies the name of the validator to use for instantaneous validation as the user types.
 
 #Validator (\<amp-validate\>)
 
 >A validator element which executes the validation functions defined under src/js/validation/. It updates as the user types and has properties saying whether or not the input is valid.
 
-The validator element doesn't have any physical HTML but it performs a critical role in checking the input at face value. The validator should [debounce](https://www.polymer-project.org/1.0/docs/devguide/instance-methods#async-and-debounce) changes [in the input](https://www.polymer-project.org/1.0/docs/devguide/observers#simple-observers), calling the input validation functions defined in src/js/validator. These properties affect its operation:
-
- * raw-input (string) - the input to validate.
- * invalid (boolean) - whether or not the input is invalid
+The validator element doesn't have any physical HTML but it performs a critical role in checking the input at face value. The validator implements `validate(input)` for [IronValidatorBehavior](https://elements.polymer-project.org/elements/iron-validator-behavior). When the element is attached to the DOM it instantiates the validator and it can then be used by name by the input element.
 
 #Model Constructor (\<amp-construct-model\>)
 
@@ -67,7 +66,7 @@ The `AMPParse.buildMessageGroup()` function should be called [asynchronously](ht
 
 This element has the following properties:
 
- * hexInput (string) - the raw string from the input. When calling the `AMPParse.buildMessageGroup()` function, the raw hex input should be passed without the "0x" on the front.
+ * hexInput (string) - the raw string from the input. When calling the `AMPParse.buildMessageGroup()` function, the element should attempt to trim the "0x" on the front if it exists.
  * model (object) - the object built using the javascript builders.
 
 Upon catching an error during parsing, the element should fire an "amp-error" event with the caught error attached. The error can then be retrieved through the event's **detail** property.
@@ -99,7 +98,7 @@ This page really has no functionality besides showing general instructions on ho
 
 >The "processing" page. This page has a spinning wheel which spins while the model constructor builds the model from the hexadecimal. The processing page has an attribute which tells the spinner to spin when the page is actually being displayed.
 
-This page contains a \<paper-spinner\> which only spins when its one property is "true".
+This page contains a [\<paper-spinner\>](https://elements.polymer-project.org/elements/paper-spinner) which only spins when its one property is "true".
 
 Property:
  * spinning (boolean) - true when the spinner should spin. This can be bound from the app element's **processing** property.
