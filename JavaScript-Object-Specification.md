@@ -63,12 +63,12 @@ Generally, the basic data types have the same basic members:
 
 Basic numbers like Integers and Vasts are stored with "basicNumber" type. Additional attributes display precision and alternate display modes.
 
-The actual value is stored as an instance of [a Long object](https://www.npmjs.com/package/long) to deal with the limitations of the default integer parsing abilities of JavaScript.
+The actual value is stored as a string because JavaScript numbers cannot hold the full range of 64 bit values.
 
 ```javascript
 {
   "type": "Basic Number",  // "basicNumber" is used here because this object covers int/uint/vast/uvast
-  "value": (Long),
+  "value": "55",
   "precision": "Integer", // or "Vast". Name allows for expansion to 128-bit, etc. if need be
   "isSigned": true        // True/false based on whether it's signed or unsigned
   "binaryValue": "0b00000000000000000000000000110111",
