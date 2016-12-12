@@ -2,14 +2,14 @@ This is the way files should be structured for this project.
 
 * [project root]
   * index.html (main page)
-  * doc/ (Visiting this will show documentation for custom elements) **GH-PAGES BRANCH ONLY**
+  * docs/ (Visiting this will show documentation for custom elements) **GH-PAGES BRANCH ONLY**
      * index.html **GH-PAGES BRANCH ONLY**
-     * all-elements.html (HTML import statements telling the doc tool which ones to document)) **GH-PAGES BRANCH ONLY**
   * test/ (Contains unit testing code)
     * index.html (Starts all unit tests. Add your element's tests here.)
     * sauce-test.html (Simple unit test that verifies the unit testing system is working properly.)
   * src/ (source code directory)
-    * elements/ (contains custom elements)
+    * all-elements.html (HTML import statements telling the doc tool which ones to document) **GH-PAGES BRANCH ONLY**
+    * html/ (contains custom elements)
       * element1/ (All code for element1 definition)
         * test/ (Contains unit tests for your element if there are more than one, or can just be test.html)
         * demo/ (Contains demos and sample code for your element) **OPTIONAL**
