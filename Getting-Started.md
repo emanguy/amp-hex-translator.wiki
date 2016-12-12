@@ -4,7 +4,7 @@ To code this project, you'll need the following:
  * npm (to install bower)
  * bower (to install polymer elements)
  * git (to do stuff with the code repository)
- * polymer command line interface [optional] (lets you stand up the server, run unit tests, build minified versions of code [which we won't do])
+ * polymer command line interface \[optional\] (lets you stand up the server, run unit tests, build minified versions of code [which we won't do])
 
 ## Install all the things!
 
