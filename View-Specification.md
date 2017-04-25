@@ -12,7 +12,7 @@ The overall design for the view consists of:
    * The "error" page. This page is displayed after the model constructor fires an "amp-error" event. It will display the hexadecimal input and highlight the good portion and the bad portion of the hex based on the error's nibblesConsumed property. It will also display the error message.
    * The "translation" page. Once the model constructor is done constructing the model, the translation page will receive the model from it and construct nested model representations.
 
-#index.html
+# index.html
 
 This file only contains global CSS rules and the \<amp-translation-page\> element. The CSS rules are defined as follows:
  * font-family - the default font for the page
@@ -25,7 +25,7 @@ This file only contains global CSS rules and the \<amp-translation-page\> elemen
    * --light-accent-color and --dark-accent-color - same purpose as light and dark primary colors but with the secondary color.
    * --primary-text-color and --secondary-text-color - The primary text color is the default text color which should appear on bright backgrounds (which occurs most often). The secondary text color is for use on other colors such as a dark color in the title bar.
 
-#App element (\<amp-translation-app\>)
+# App element (\<amp-translation-app\>)
 
 >An app element which contains the main logic and actual HTML code. It contains the 4 main views, the input element, the validator element, and the model construction element. This element handles subpage transitions and state.
 
@@ -41,7 +41,7 @@ These listeners also help:
  * amp-model-complete - Caught when the model constructor is finished processing. Causes the state to switch to the translation page.
  * amp-go-pressed - Fired from the input element when the go button is pressed. Initiates a function on \<amp-model-construct\> which begins the model construction process as long as inputInvalid is false.
 
-#Input element (\<amp-hex-input\>)
+# Input element (\<amp-hex-input\>)
 
 >An input element which has a text input field and a "go" button which initiates the conversion of the hexadecimal input to the model. Fires an "amp-go-pressed" event when the user clicks "go"
 
@@ -52,13 +52,13 @@ These properties affect the element:
  * invalid (boolean) - This property appears when the associated validator implementing IronValidatorBehavior states that the input in the box is invalid. This is mirrored from the enclosed \<iron-input\>.
  * validator (string) - Specifies the name of the validator to use for instantaneous validation as the user types.
 
-#Validator (\<amp-validate\>)
+# Validator (\<amp-validate\>)
 
 >A validator element which executes the validation functions defined under src/js/validation/. It updates as the user types and has properties saying whether or not the input is valid.
 
 The validator element doesn't have any physical HTML but it performs a critical role in checking the input at face value. The validator implements `validate(input)` for [IronValidatorBehavior](https://elements.polymer-project.org/elements/iron-validator-behavior). When the element is attached to the DOM it instantiates the validator and it can then be used by name by the input element.
 
-#Model Constructor (\<amp-construct-model\>)
+# Model Constructor (\<amp-construct-model\>)
 
 >A model constructor element which uses the model construction functions defined under src/js/model/. It has properties for ingesting the hexadecimal entered by the user and outputting the resulting model. It will fire an "amp-error" event which can be listened to by the view to enter the error state. It will also fire an "amp-model-complete" event when the translation is complete.
 
@@ -88,13 +88,13 @@ catch (err)
 }
 ```
 
-#Instructions page (\<amp-instruction-page\>)
+# Instructions page (\<amp-instruction-page\>)
 
 >The "instructions" page. This page includes simple instructions on how to operate the webpage as well as providing helpful tips directing the user to the buttons in the top bar. This is the default page.
 
 This page really has no functionality besides showing general instructions on how to work the program.
 
-#Processing page (\<amp-loading-page\>)
+# Processing page (\<amp-loading-page\>)
 
 >The "processing" page. This page has a spinning wheel which spins while the model constructor builds the model from the hexadecimal. The processing page has an attribute which tells the spinner to spin when the page is actually being displayed.
 
@@ -103,7 +103,7 @@ This page contains a [\<paper-spinner\>](https://elements.polymer-project.org/el
 Property:
  * spinning (boolean) - true when the spinner should spin. This can be bound from the app element's **processing** property.
 
-#Error page (\<amp-error-page\>)
+# Error page (\<amp-error-page\>)
 
 >The "error" page. This page is displayed after the model constructor fires an "amp-error" event. It will display the hexadecimal input and highlight the good portion and the bad portion of the hex based on the error's nibblesConsumed property. It will also display the error message.
 
@@ -111,7 +111,7 @@ Properties:
  * error (obj) - The error object thrown from \<amp-construct-model\>. You can access the message at `error.message` and the number of consumed nibbles (fancy that, one nibble is one hex character) with `error.nibblesConsumed`.
  * inputHex (string) - a copy of the input hexadecimal being processed in the last model construction step
 
-#Translation page (\<amp-translation-page>\)
+# Translation page (\<amp-translation-page>\)
 
 >The "translation" page. Once the model constructor is done constructing the model, the translation page will receive the model from it and construct nested model representations.
 
@@ -129,6 +129,6 @@ If we have time we should develop custom elements for displaying every type defi
  5. Elements which can contain any element should use the wrapper element described below
  6. Elements should really only have one property - "model".
 
-##Wrapper element (\<amp-datatype-standin\>)
+## Wrapper element (\<amp-datatype-standin\>)
 
 The wrapper element is to be included in types which enclose all other types such as the data collection and table. It should include the "model" property, then based on the type property of the model it should stamp a single custom element into its local DOM which can represent the model provided.
