@@ -47,7 +47,7 @@ for ( ... )
 }
 ```
 
-#Basic Data Types
+# Basic Data Types
 
 Generally, the basic data types have the same basic members:
 
@@ -59,7 +59,7 @@ Generally, the basic data types have the same basic members:
   // using JavaScript functions/properties like Array.length
 }
 ```
-##Integers, vasts (signed, unsigned)
+## Integers, vasts (signed, unsigned)
 
 Basic numbers like Integers and Vasts are stored with "basicNumber" type. Additional attributes display precision and alternate display modes.
 
@@ -76,7 +76,7 @@ The actual value is stored as a string because JavaScript numbers cannot hold th
 }
 ```
 
-##Bytes
+## Bytes
 
 Bytes contain their base value as well as the binary representation.
 
@@ -88,7 +88,7 @@ Bytes contain their base value as well as the binary representation.
 }
 ```
 
-##Real32 and Real64 (Floating Point)
+## Real32 and Real64 (Floating Point)
 
 Floating point numbers contain their base value and a few values which describe fractional and mantissa parts of the value. The "precision" attribute makes another appearance here.
 
@@ -102,7 +102,7 @@ Floating point numbers contain their base value and a few values which describe 
 }
 ```
 
-##SDNV
+## SDNV
 
 SDNVs contain their actual value along with the raw hex representation.
 
@@ -114,7 +114,7 @@ SDNVs contain their actual value along with the raw hex representation.
 }
 ```
 
-##String
+## String
 
 Strings only contain their value.
 
@@ -125,7 +125,7 @@ Strings only contain their value.
 }
 ```
 
-##Timestamp
+## Timestamp
 
 Timestamps only contain their value and are represented by the standard JavaScript [Date object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date). Keep in mind that this date object defaults to the current time zone the user's browser is in and the AMP spec only uses UTC. Therefore, you can use the following code to initialize a Date object from the raw UTC seconds you get from an AMP transaction:
 
@@ -158,7 +158,7 @@ Contents of a timestamp:
 }
 ```
 
-##Object Identifier
+## Object Identifier
 
 Object identifiers are encoded according to the ASN.1 Basic Encoding Rules, which state that a full object identifier shall be encoded by combining the first two digits of the OID tree by the equation **first octet = 40 \* first number + second number**, where all the following octets are the succeeding numbers in the tree are encoded as SDNVs.
 
@@ -185,11 +185,11 @@ When a compressed OID is given, it retrieves data from a JSON file containing AD
 }
 ```
 
-#Container Types
+# Container Types
 
 Container types also include the **type** and **value** properties. The value properties of these types contain arrays of contained data rather than a single value.
 
-##Blob
+## Blob
 
 Blobs hold a collection of bytes.
 
@@ -200,7 +200,7 @@ Blobs hold a collection of bytes.
 }
 ```
 
-##Data collection (also typed)
+## Data collection (also typed)
 
 Data collections and typed data collections are similar to blobs, but their **value** array contains objects which represent basic data types. They also contain a boolean flag which marks the (T)DC as typed or non-typed. 
 
@@ -225,7 +225,7 @@ Data collections and typed data collections are similar to blobs, but their **va
 }
 ```
 
-##Table
+## Table
 
 The table container's value is a 2-dimensional array containing the content of each row of the table. The table container also has an attribute which has the names of every column. You may need to parse the DCs here manually because they enclose specific types (unlike the TDC, which expects a type list BLOB). The format of a table is listed below.
 
@@ -247,7 +247,7 @@ The table container's value is a 2-dimensional array containing the content of e
 ```
 
 
-##Managed Identifier Collection
+## Managed Identifier Collection
 
 As per the title, this object contains multiple Managed Identifiers. Managed identifier collections are also used as Report Templates.
 
@@ -262,11 +262,11 @@ As per the title, this object contains multiple Managed Identifiers. Managed ide
 }
 ```
 
-#Higher Level Data Types
+# Higher Level Data Types
 
 These data types are like the basic data types but are higher order and more part of AMP structure.
 
-##MID (Managed Identifier)
+## MID (Managed Identifier)
 
 The MID type contains data about its header and the contained object within its OID. Externally defined data and Controls are represented by an MID.
 
@@ -288,7 +288,7 @@ The MID type contains data about its header and the contained object within its 
 }
 ```
 
-##Expression
+## Expression
 
 An expression consists of a return type and an MID collection with the literals and operations necessary to compute the expression. Predicates are represented by expressions and just return a boolean value.
 
@@ -300,7 +300,7 @@ An expression consists of a return type and an MID collection with the literals 
 }
 ```
 
-##Variable
+## Variable
 
 A variable has an ID, a type, and an expression which represents how it's initialized.
 
@@ -313,7 +313,7 @@ A variable has an ID, a type, and an expression which represents how it's initia
 }
 ```
 
-##Report Entry
+## Report Entry
 
 A report entry is just an MID followed by a typed data collection.
 
@@ -325,7 +325,7 @@ A report entry is just an MID followed by a typed data collection.
 }
 ```
 
-##State-Based Rule
+## State-Based Rule
 
 A state based rule has an identifier, a start time (timestamp), a condition (expression), a number of times to execute (a unsigned integer), and an action constructed by an MID collection. The action is the "value" in this case, as the rest is just metadata about the action.
 
@@ -340,7 +340,7 @@ A state based rule has an identifier, a start time (timestamp), a condition (exp
 }
 ```
 
-##Time-Based Rule
+## Time-Based Rule
 
 A time based rule has an identifier, start time, period (number of seconds between executions), count (number of times to execute), and an action to take. Like the [[State-Based Rule|JavaScript-Object-Specification#state-based-rule]], what's really important is the action itself while all other information is metadata about the action. Thus the action is still the value.
 
@@ -355,7 +355,7 @@ A time based rule has an identifier, start time, period (number of seconds betwe
 }
 ```
 
-##Macro
+## Macro
 
 A macro is just an MID followed by an MID Collection. The MID identifies the Macro and the MID collection contains all the controls to execute when the macro is called.
 
@@ -367,11 +367,11 @@ A macro is just an MID followed by an MID Collection. The MID identifies the Mac
 }
 ```
 
-#AMP Message Components
+# AMP Message Components
 
 These are the top-level structures from which all other data types are built.
 
-##AMP Message
+## AMP Message
 
 Depending on the opcode, the AMP message could have various kinds of contents. Here is the basic structure:
 
@@ -409,7 +409,7 @@ Depending on the opcode, the AMP message could have various kinds of contents. H
 }
 ```
 
-##Message group
+## Message group
 
 The message group is just a collection of messages
 
