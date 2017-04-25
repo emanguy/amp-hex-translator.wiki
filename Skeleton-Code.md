@@ -1,8 +1,8 @@
-#Skeleton Code
+# Skeleton Code
 
 Here's a list of all the different sample code that you can use to build up elements and model construction stuff.
 
-##Unit test
+## Unit test
 ```HTML
 <html>
 <head>
@@ -48,7 +48,7 @@ Once you add a unit test to either your element or JavaScript code, just be sure
 
 If you want to do a JavaScript unit test, define it as a .js file, then basically just write everything enclosed in the script tag in the above example.
 
-##Polymer element definition
+## Polymer element definition
 
 ```html
 <!-- HTML Imports (YOU ALWAYS NEED TO INCLUDE POLYMER.HTML) -->
@@ -96,7 +96,7 @@ You can see more about how to define custom elements here: <https://www.polymer-
 
 You can browse the element catalog here: <https://elements.polymer-project.org>
 
-##JavaScript function to be called asynchronously
+## JavaScript function to be called asynchronously
 
 The JavaScript functions we define will be in their own .js files.
 
