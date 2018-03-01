@@ -14,7 +14,7 @@ Functions we define should "consume" a portion of the hex string we retrieve and
 }
 ```
 
-From the returned object, you can use `returnedObject.returnValue.value` to determine the number of members of the data collection, then begin running `AMPParse.buildBlob()` repeatedly using [[AMPHexConsumer]] to consume all the blobs contained in the Data Collection.
+From the returned object, you can use `returnedObject.returnValue.value` to determine the number of members of the data collection, then begin running `AMPParse.buildBlob()` repeatedly using [[AMPHexConsumer|AMPHexConsumer-and-Other-Utility-Functions]] to consume all the blobs contained in the Data Collection.
 
 Additionally, we're going to rely on the validator far less than we are on the model constructor in order to determine where errors occur. As a rule of thumb, **if you're calling another AMPParse builder, try to catch any errors that come from it and add on to their "nibblesConsumed" property**.
 
